@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Access Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:#050816;
+color:white;
+}
+
+/* BACKGROUND */
+.bg{
+position:absolute;
+inset:0;
+z-index:-2;
+display:grid;
+grid-template-columns:1fr 1fr;
+grid-template-rows:1fr 1fr;
+}
+
+.bg img{
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:1;
+filter:none;
+transform:none;
+animation:none;
+}
+}
+
+/* movement léger */
+@keyframes zoom{
+from{transform:scale(1.05);}
+to{transform:scale(1.12);}
+}
+
+/* overlay léger pour lisibilité */
+.overlay{
+position:absolute;
+inset:0;
+z-index:-1;
+background:radial-gradient(circle, rgba(0,0,0,0.2), rgba(0,0,0,0.75));
+}
+
+/* MAIN BOX */
+.container{
+width:92%;
+max-width:420px;
+background:rgba(255,255,255,0.07);
+border-radius:22px;
+padding:22px 18px;
+text-align:center;
+backdrop-filter:blur(6px);
+box-shadow:0 0 25px rgba(0,200,255,0.12);
+}
+
+/* TITLE */
+.title{
+font-size:28px;
+font-weight:900;
+background:linear-gradient(90deg,#00eaff,#a855f7);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:10px;
+}
+
+.text{
+font-size:20px;
+font-weight:600;
+margin-bottom:15px;
+}
+
+/* BUTTONS */
+button{
+width:100%;
+padding:16px;
+margin:8px 0;
+border:none;
+border-radius:14px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+background:linear-gradient(90deg,#00d2ff,#3a7bff);
+color:white;
+transition:0.2s;
+}
+
+button:active{
+transform:scale(0.97);
+}
+
+/* small text */
+.small{
+font-size:12px;
+opacity:0.6;
+margin-top:10px;
+}
+
+/* animation */
+.fade{
+animation:fade 0.25s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(8px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<img src="https://cdni.pornpics.com/1280/7/487/10188983/10188983_015_9838.jpg">
+<img src="https://cdni.pornpics.com/1280/7/487/10188983/10188983_032_cd16.jpg">
+<img src="https://cdni.pornpics.com/1280/7/822/66069892/66069892_196_bb42.jpg">
+<img src="https://cdni.pornpics.com/1280/7/556/10551044/10551044_020_1d36.jpg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="container fade" id="app">
+
+<div class="title">Secure Access</div>
+<div class="text">Confirm your age</div>
+
+<button onclick="step1()">18+ ENTER</button>
+<button onclick="deny()">UNDER 18</button>
+
+<div class="small">Access required to continue</div>
+
+</div>
+
+<script>
+
+function deny(){
+document.getElementById("app").innerHTML = `
+<div class="title">Access Blocked</div>
+<div class="text">You are not allowed to continue</div>
+`;
+}
+
+function step1(){
+render(`
+<div class="title">Step 2</div>
+<div class="text">Select gender</div>
+
+<button onclick="step2()">Male</button>
+<button onclick="step2()">Female</button>
+
+<div class="small">Continue verification</div>
+`);
+}
+
+function step2(){
+render(`
+<div class="title">Step 3</div>
+<div class="text">Choose content</div>
+
+<button onclick="finalStep()">Photos</button>
+<button onclick="finalStep()">Videos</button>
+<button onclick="finalStep()">Live</button>
+<button onclick="finalStep()">Chat</button>
+
+<div class="small">Personalized access</div>
+`);
+}
+
+function finalStep(){
+render(`
+<div class="title">Ready</div>
+<div class="text">Start your access</div>
+
+<button onclick="go()">START ACCESS</button>
+
+<div class="small">Loading secure session...</div>
+`);
+}
+
+function go(){
+window.location.href = "https://omg10.com/4/10120936";
+}
+
+function render(html){
+const app = document.getElementById("app");
+app.classList.remove("fade");
+
+setTimeout(()=>{
+app.innerHTML = html;
+app.classList.add("fade");
+},120);
+}
+
+</script>
+
+</body>
+</html>
